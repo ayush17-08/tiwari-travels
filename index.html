@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiwari Travel's | All India Cab & Tour Service - Lucknow</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOP HEADER / NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand">
+        <img src="logo.png" alt="Tiwari Travells Logo" class="nav-logo" onerror="this.style.display='none'" />
+        <div>
+          <h1>TIWARI TRAVEL'S</h1>
+          <span>Chinhat, Lucknow • ESTD. 2026</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a href="tel:+919026159032" class="btn btn-gold">📞 90261 59032</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="blessing">🙏 Jai Shree Ram • All India Service</p>
+        <h2>Safe, Reliable & Affordable Cab Booking in Lucknow</h2>
+        <p class="subtitle">
+          Owner: <strong>Rishab Tiwari</strong> | Local, Outstation & Wedding Luxury Cars Available 24×7.
+        </p>
+        <div class="duty-badge">✅ Hamare Yahan Official Duty Ki Gaadi Bhi Milti Hai</div>
+
+        <div class="hero-contacts">
+          <a href="tel:+919026159032" class="btn btn-gold">📞 Call: 90261 59032</a>
+          <a href="tel:+918470838576" class="btn btn-outline">📞 Alt: 84708 38576</a>
+          <a href="https://wa.me/919026159032?text=Jai%20Shree%20Ram%20Rishab%20ji,%20mujhe%20cab%20booking%20ki%20jaankari%20chahiye." target="_blank" class="btn btn-whatsapp">💬 WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- FARE CALCULATOR & BOOKING FORM -->
+      <div class="calculator-card" id="booking-box">
+        <h3>🚕 Check Fare & Book Ride</h3>
+        <p class="calc-note">150 km ke andar: Chhoti Car ₹2,500 | Badi Car ₹3,000 (Fixed)</p>
+
+        <div class="form-group">
+          <label>Pickup Location (From)</label>
+          <input type="text" id="fromLocation" placeholder="e.g. Chinhat, Lucknow" required />
+        </div>
+
+        <div class="form-group">
+          <label>Drop Location (To)</label>
+          <input type="text" id="toLocation" placeholder="e.g. Ayodhya / Varanasi" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Select Car</label>
+            <select id="carSelect"></select>
+          </div>
+          <div class="form-group">
+            <label>Manual KM (Optional)</label>
+            <input type="number" id="manualKm" placeholder="Auto detect" min="1" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="customerName" placeholder="Apna naam likhein" />
+          </div>
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="tel" id="customerPhone" placeholder="10-digit number" />
+          </div>
+        </div>
+
+        <button type="button" id="calcBtn" class="btn btn-gold full-btn">Calculate Price</button>
+
+        <!-- RESULT BOX -->
+        <div id="fareResult" class="fare-result hidden">
+          <div class="fare-header">
+            <span id="resRoute">Lucknow → Ayodhya</span>
+            <strong id="resDistance">135 km</strong>
+          </div>
+          <div class="fare-price">
+            <small id="resRule">150 km Fixed Package</small>
+            <h2 id="resAmount">₹2,500</h2>
+          </div>
+          <div class="booking-buttons">
+            <button type="button" onclick="bookWhatsApp()" class="btn btn-whatsapp">💬 Book on WhatsApp</button>
+            <button type="button" onclick="bookTelegram()" class="btn btn-telegram">✈️ Send on Telegram</button>
+            <a href="tel:+919026159032" class="btn btn-outline-dark">📞 Direct Call</a>
+          </div>
+          <p id="tgStatus" class="status-msg"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLEET / CARS SECTION -->
+  <section class="section" id="cars">
+    <div class="container">
+      <div class="section-head">
+        <h2>Hamare Yahan Available Gaadiyan</h2>
+        <p>Apni zaroorat ke hisaab se Chhoti Car (5-Seater), Badi Car (7-Seater) ya Luxury Car chunein</p>
+      </div>
+
+      <!-- FILTER BUTTONS -->
+      <div class="filter-tabs">
+        <button class="tab active" onclick="filterCars('all', this)">All Cars</button>
+        <button class="tab" onclick="filterCars('chhoti', this)">Chhoti Car (5-Seater)</button>
+        <button class="tab" onclick="filterCars('badi', this)">Badi Car (7-Seater)</button>
+        <button class="tab" onclick="filterCars('luxury', this)">Luxury / Wedding</button>
+      </div>
+
+      <!-- CARS GRID (Populated by script.js) -->
+      <div class="cars-grid" id="carsGrid"></div>
+    </div>
+  </section>
+
+  <!-- RATINGS & REVIEWS SECTION -->
+  <section class="section bg-light" id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <h2>Customer Ratings & Reviews ⭐ 4.9/5</h2>
+        <p>Hamare satisfied customers ke anubhav</p>
+      </div>
+
+      <div class="reviews-layout">
+        <div class="reviews-list" id="reviewsList"></div>
+
+        <div class="review-form-box">
+          <h3>Apni Rating Dein</h3>
+          <input type="text" id="revName" placeholder="Aapka Naam" />
+          <select id="revStars">
+            <option value="5">⭐⭐⭐⭐⭐ (5 - Excellent)</option>
+            <option value="4">⭐⭐⭐⭐ (4 - Good)</option>
+            <option value="3">⭐⭐⭐ (3 - Average)</option>
+          </select>
+          <textarea id="revText" rows="3" placeholder="Apna travel experience likhein..."></textarea>
+          <button type="button" onclick="addReview()" class="btn btn-gold full-btn">Submit Rating</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OWNER & FOOTER SECTION -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>TIWARI TRAVEL'S</h3>
+        <p><strong>Proprietor:</strong> Rishab Tiwari</p>
+        <p><strong>Office:</strong> Chinhat, Lucknow, Uttar Pradesh</p>
+        <p><strong>Service:</strong> Local, Outstation & Official Duty Cabs</p>
+      </div>
+      <div>
+        <h4>24×7 Direct Booking</h4>
+        <p><a href="tel:+919026159032">📞 +91 90261 59032 (Call & WhatsApp)</a></p>
+        <p><a href="tel:+918470838576">📞 +91 84708 38576</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Jai Shree Ram • Dhanyavaad | © 2026 All India Tiwari Travel's</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
